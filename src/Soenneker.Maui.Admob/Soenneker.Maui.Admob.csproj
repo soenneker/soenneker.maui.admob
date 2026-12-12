@@ -51,7 +51,7 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Gen.EnumValues" Version="11.0.72" />
         <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
-        <PackageReference Include="Soenneker.Dtos.ProblemDetails" Version="11.0.492" />
+        <PackageReference Include="Soenneker.Dtos.ProblemDetails" Version="11.0.493" />
         <PackageReference Include="Xamarin.Build.Download" Version="0.11.7" PrivateAssets="all" />
     </ItemGroup>
 
