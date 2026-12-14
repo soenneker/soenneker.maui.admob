@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <TargetFrameworks>net11.0;net11.0-android;net11.0-ios</TargetFrameworks>
+        <Features>$(Features);runtime-async=on</Features>
         <IsAotCompatible>true</IsAotCompatible>
         <EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
         <SingleProject>true</SingleProject>
