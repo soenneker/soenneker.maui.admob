@@ -44,7 +44,13 @@ public class BannerAdHandler : ViewHandler<BannerAd, AdView>
 
             if (config != null)
             {
-                _testDevices = config.GetValue<List<string>?>("AdMob:TestDevices");
+                _testDevices = [];
+                foreach (IConfigurationSection device in config.GetSection("AdMob:TestDevices").GetChildren())
+                {
+                    if (!string.IsNullOrWhiteSpace(device.Value))
+                        _testDevices.Add(device.Value);
+                }
+
                 var unitId = config.GetValue<string?>("AdMob:BannerUnitId");
                 var testMode = config.GetValue<bool>("AdMob:TestMode");
 
