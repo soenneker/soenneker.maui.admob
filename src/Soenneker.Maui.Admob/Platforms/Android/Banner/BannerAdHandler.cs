@@ -44,11 +44,12 @@ public class BannerAdHandler : ViewHandler<BannerAd, AdView>
 
             if (config != null)
             {
-                _testDevices = [];
+                _testDevices = null;
                 foreach (IConfigurationSection device in config.GetSection("AdMob:TestDevices").GetChildren())
                 {
-                    if (!string.IsNullOrWhiteSpace(device.Value))
-                        _testDevices.Add(device.Value);
+                    string? id = device.Value;
+                    if (!string.IsNullOrWhiteSpace(id))
+                        (_testDevices ??= []).Add(id);
                 }
 
                 var unitId = config.GetValue<string?>("AdMob:BannerUnitId");
@@ -98,8 +99,7 @@ public class BannerAdHandler : ViewHandler<BannerAd, AdView>
 
         _onAdFailedToLoad = (s, e) =>
         {
-            var adError = new AdError(e.Code, e.Message, e.Domain);
-            VirtualView?.OnFailedToLoadFired(s, new ProblemDetailsDto { Title = adError.Message });
+            VirtualView?.OnFailedToLoadFired(s, new ProblemDetailsDto { Title = e.Message });
         };
 
         listener.AdFailedToLoad += _onAdFailedToLoad;
